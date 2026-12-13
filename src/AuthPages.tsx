@@ -129,11 +129,18 @@ export function Login() {
 export function Codes({ reset = false }: { reset?: boolean }) {
   const a = useAction(),
     [id, setId] = useState(""),
+    [localMailbox, setLocalMailbox] = useState(false),
     [done, setDone] = useState(false),
     [draft, setDraft] = useState<Record<string, unknown>>({});
   async function issue(body: Record<string, unknown>) {
     setDraft(body);
-    setId((await api<{ id: string }>("/codes", "POST", body)).id);
+    const result = await api<{ id: string; localMailbox: boolean }>(
+      "/codes",
+      "POST",
+      body,
+    );
+    setLocalMailbox(result.localMailbox);
+    setId(result.id);
   }
   return (
     <section className="panel narrow">
@@ -169,8 +176,14 @@ export function Codes({ reset = false }: { reset?: boolean }) {
           }}
         >
           <p>
-            Trong môi trường local, mở <code>data/demo-mailbox.txt</code> để xem
-            mã gồm 6 số. Mã có hiệu lực 5 phút.
+            {localMailbox ? (
+              <>
+                Mở <code>data/demo-mailbox.txt</code> để xem mã.
+              </>
+            ) : (
+              "Kiểm tra mã xác minh trong email của bạn."
+            )}{" "}
+            Mã có hiệu lực 5 phút.
           </p>
           <label>
             Mã xác minh

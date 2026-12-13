@@ -47,6 +47,17 @@ Khi thử đăng ký hoặc khôi phục mật khẩu, đọc mã ở dòng mớ
 
 Ảnh minh chứng của gia sư được lưu trong SQLite. Hãy thử bằng hai ảnh mẫu trong `public/assets`. Sau khi gửi, hồ sơ ở trạng thái **Chờ kiểm tra**. Tài khoản, OTP, tin nhắn, lịch, ảnh và SQLite nằm ngoài Git.
 
+## Triển khai lên Vercel
+
+Chọn thư mục gốc của repo làm Root Directory và Node.js 24.x. Vercel build giao diện bằng Vite và chạy Express từ `api/index.js`. Các trang như `/nearby` mở được trực tiếp.
+
+1. Tạo một database Turso **libSQL** dùng riêng cho ứng dụng. Trong **Settings → Environment Variables** của dự án Vercel, thêm `TURSO_DATABASE_URL` và `TURSO_AUTH_TOKEN` có quyền ghi cho môi trường Production. Dùng database riêng nếu cấu hình Preview.
+2. Để gửi mã đăng ký và khôi phục mật khẩu, thêm `RESEND_API_KEY` cùng `OTP_FROM` là địa chỉ gửi thuộc tên miền đã xác minh trên Resend.
+3. Nếu triển khai bản demo, đặt `DEMO_MODE=1` để tạo các tài khoản mẫu có mật khẩu công khai. Dùng database riêng cho dữ liệu thật. Vercel mặc định tắt chế độ này.
+4. Redeploy sau khi đổi biến môi trường. Mở `/api/session` để kiểm tra. Khi đã nối database, `catalogOnly` là `false`. Schema được tạo tự động. Lần triển khai đầu dùng dữ liệu của database Turso đã chọn.
+
+Nếu chưa đặt URL database, backend chỉ phục vụ danh mục gia sư mẫu để xem trước. Các thao tác ghi trả HTTP 503. Dữ liệu ghi trên bản đã cấu hình được lưu trong Turso.
+
 ## Bản build và kiểm thử
 
 ```powershell

@@ -1,16 +1,17 @@
-import { DatabaseSync } from "node:sqlite";
 import { scryptSync, randomBytes, timingSafeEqual } from "node:crypto";
-import { mkdirSync } from "node:fs";
-import path from "node:path";
+import {
+  catalogOnly,
+  executeSchema,
+  one,
+  run,
+  transaction,
+} from "./storage.js";
+export { all, one, run, db, transaction, catalogOnly } from "./storage.js";
 
-export const demo = (process.env.DEMO_MODE ?? "1") === "1";
-const file = process.env.DATABASE_PATH || "./data/tutor.sqlite";
-if (file !== ":memory:") mkdirSync(path.dirname(file), { recursive: true });
-export const db = new DatabaseSync(file);
-db.exec(`
- PRAGMA foreign_keys=ON;
- PRAGMA journal_mode=WAL;
- PRAGMA busy_timeout=4000;
+export const demo =
+  (process.env.DEMO_MODE ?? (process.env.VERCEL ? "0" : "1")) === "1" &&
+  !catalogOnly;
+await executeSchema(`
  CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL COLLATE NOCASE, phone TEXT UNIQUE, pass TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('student','tutor')), address TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1);
  CREATE TABLE IF NOT EXISTS profiles(user_id INTEGER PRIMARY KEY REFERENCES users, subject TEXT NOT NULL, grades TEXT NOT NULL, bio TEXT NOT NULL DEFAULT '', area TEXT NOT NULL DEFAULT '', degree TEXT NOT NULL DEFAULT '', achievement TEXT NOT NULL DEFAULT '', photo TEXT, fee INTEGER, base_score REAL DEFAULT 0, base_count INTEGER DEFAULT 0);
  CREATE TABLE IF NOT EXISTS slots(tutor INTEGER REFERENCES users, day INTEGER NOT NULL, time TEXT NOT NULL, PRIMARY KEY(tutor,day,time));
@@ -35,20 +36,6 @@ db.exec(`
  CREATE TRIGGER IF NOT EXISTS clear_moved_teaching AFTER UPDATE OF area ON profiles
  WHEN OLD.area<>NEW.area BEGIN DELETE FROM map_points WHERE uid=NEW.user_id AND kind='teaching'; END;
 `);
-export const one = (sql, ...args) => db.prepare(sql).get(...args);
-export const all = (sql, ...args) => db.prepare(sql).all(...args);
-export const run = (sql, ...args) => db.prepare(sql).run(...args);
-export function transaction(fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (error) {
-    db.exec("ROLLBACK");
-    throw error;
-  }
-}
 export function password(value, salt = randomBytes(16).toString("hex")) {
   return salt + ":" + scryptSync(value, salt, 64).toString("hex");
 }
@@ -59,7 +46,7 @@ export function matches(value, stored) {
   );
 }
 export const times = ["08:00", "10:00", "14:00", "16:00", "18:00", "20:00"];
-export function newProfile(
+export async function newProfile(
   uid,
   subject = "Tiếng Anh",
   area = "",
@@ -67,7 +54,7 @@ export function newProfile(
   fee = null,
   count = 0,
 ) {
-  run(
+  await run(
     "INSERT INTO profiles(user_id,subject,grades,area,photo,fee,base_score,base_count) VALUES(?,?,?,?,?,?,?,?)",
     uid,
     subject,
@@ -85,48 +72,86 @@ export function localDay(offset = 0) {
     timeZone: "Asia/Ho_Chi_Minh",
   }).format(d);
 }
-if (demo && !one("SELECT key FROM init WHERE key='demo-v1'"))
-  transaction(() => {
+if (
+  (demo || catalogOnly) &&
+  !(await one("SELECT key FROM init WHERE key='demo-v1'"))
+)
+  await transaction(async () => {
+    if (await one("SELECT key FROM init WHERE key='demo-v1'")) return;
     const pass = password("TutorDemo123!");
-    const add = (email, phone, name, role) =>
+    const add = async (email, phone, name, role) =>
       Number(
-        run(
-          "INSERT INTO users(email,phone,name,pass,role) VALUES(?,?,?,?,?)",
-          email,
-          phone,
-          name,
-          pass,
-          role,
+        (
+          await run(
+            "INSERT INTO users(email,phone,name,pass,role) VALUES(?,?,?,?,?)",
+            email,
+            phone,
+            name,
+            pass,
+            role,
+          )
         ).lastInsertRowid,
       );
-    const student = add(
+    const student = await add(
       "hocvien@demo.vn",
       "0927182911",
       "Lê Minh Anh",
       "student",
     );
-    const mai = add("giasu@demo.vn", "0901000001", "Hoàng Thị Mai", "tutor");
-    const ngoc = add("ngoc@demo.vn", "0901000002", "Nguyễn Ánh Ngọc", "tutor");
-    const binh = add("binh@demo.vn", "0901000003", "Trần Quốc Bình", "tutor");
-    newProfile(mai, "Tiếng Anh", "Cầu Giấy, Hà Nội", "mai.png", 250000, 128);
-    newProfile(ngoc, "Tiếng Anh", "Đống Đa, Hà Nội", "ngoc.png", 270000, 133);
-    newProfile(binh, "Toán", "Cầu Giấy, Hà Nội", null, 150000);
-    run(
+    const mai = await add(
+      "giasu@demo.vn",
+      "0901000001",
+      "Hoàng Thị Mai",
+      "tutor",
+    );
+    const ngoc = await add(
+      "ngoc@demo.vn",
+      "0901000002",
+      "Nguyễn Ánh Ngọc",
+      "tutor",
+    );
+    const binh = await add(
+      "binh@demo.vn",
+      "0901000003",
+      "Trần Quốc Bình",
+      "tutor",
+    );
+    await newProfile(
+      mai,
+      "Tiếng Anh",
+      "Cầu Giấy, Hà Nội",
+      "mai.png",
+      250000,
+      128,
+    );
+    await newProfile(
+      ngoc,
+      "Tiếng Anh",
+      "Đống Đa, Hà Nội",
+      "ngoc.png",
+      270000,
+      133,
+    );
+    await newProfile(binh, "Toán", "Cầu Giấy, Hà Nội", null, 150000);
+    await run(
       "UPDATE profiles SET bio=?, degree=?,achievement=? WHERE user_id=?",
       "Cô đồng hành cùng học sinh THPT củng cố ngữ pháp và luyện đề tiếng Anh theo mục tiêu của từng em.",
       "Thạc sĩ Sư phạm",
       "IELTS 8.0 Overall",
       mai,
     );
-    for (const t of [mai, ngoc, binh])
-      for (let d = 0; d < 7; d++)
-        for (const time of ["08:00", "14:00", "18:00"])
-          run("INSERT INTO slots VALUES(?,?,?)", t, d, time);
+    await run(
+      `WITH tutors(id) AS (VALUES (?),(?),(?)), days(d) AS (VALUES (0),(1),(2),(3),(4),(5),(6)), hours(h) AS (VALUES ('08:00'),('14:00'),('18:00'))
+       INSERT INTO slots SELECT id,d,h FROM tutors CROSS JOIN days CROSS JOIN hours`,
+      mai,
+      ngoc,
+      binh,
+    );
     for (const [day, status, key] of [
       [localDay(2), "confirmed", "demo-next"],
       [localDay(-2), "completed", "demo-past"],
     ])
-      run(
+      await run(
         `INSERT INTO bookings(student,tutor,day,time,subject,grade,mode,address,contact,note,status,request_key) VALUES(?,?,?,'18:00','Tiếng Anh',12,'online','','0927182911','Ôn tập Tiếng Anh THPT',?,?)`,
         student,
         mai,
@@ -134,5 +159,5 @@ if (demo && !one("SELECT key FROM init WHERE key='demo-v1'"))
         status,
         key,
       );
-    run("INSERT INTO init VALUES('demo-v1')");
+    await run("INSERT INTO init VALUES('demo-v1')");
   });

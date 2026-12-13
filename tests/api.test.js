@@ -5,6 +5,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import express from "express";
 process.env.DATABASE_PATH = ":memory:";
+delete process.env.TURSO_DATABASE_URL;
+delete process.env.VERCEL;
+delete process.env.RESEND_API_KEY;
 process.env.DEMO_MODE = "1";
 const mailbox = mkdtempSync(path.join(tmpdir(), "tutor-test-"));
 process.env.MAILBOX_DIR = mailbox;
@@ -101,7 +104,7 @@ test("yêu cầu học, gửi lại, tranh chấp giờ, quyền từng bản gh
       .status,
     409,
   );
-  run("UPDATE bookings SET day=? WHERE id=?", day(-1), booking);
+  await run("UPDATE bookings SET day=? WHERE id=?", day(-1), booking);
   assert.equal(
     (await req("/bookings/" + booking, "PATCH", { status: "completed" }, tutor))
       .data.status,

@@ -1,9 +1,6 @@
 import express from "express";
 import path from "node:path";
-import { api } from "./routes.js";
-const app = express();
-app.disable("x-powered-by");
-app.use("/api", api);
+import app from "../api/index.js";
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 5173);
 if (process.argv.includes("--dev")) {

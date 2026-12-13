@@ -42,7 +42,11 @@ const mobileTabParents: Record<string, string> = {
 };
 
 function App() {
-  const session = useData<{ user: User | null; demo: boolean }>("/session"),
+  const session = useData<{
+      user: User | null;
+      demo: boolean;
+      catalogOnly: boolean;
+    }>("/session"),
     [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(false),
     loc = useLocation();
@@ -129,6 +133,12 @@ function App() {
           </div>
         </header>
         <main className="content" key={user?.id || 0}>
+          {session.data?.catalogOnly && (
+            <p role="status">
+              Bản xem thử dùng hồ sơ gia sư mẫu. Đăng nhập và đặt lịch sẽ mở khi
+              cơ sở dữ liệu được kết nối.
+            </p>
+          )}
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/nearby" element={<Directory nearby />} />

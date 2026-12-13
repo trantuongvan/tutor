@@ -19,6 +19,9 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       PORT: "5186",
+      TURSO_DATABASE_URL: "",
+      VERCEL: "",
+      RESEND_API_KEY: "",
       DATABASE_PATH: ":memory:",
       DEMO_MODE: "1",
       MAILBOX_DIR: path.join(tmpdir(), "tutorconnect-playwright"),

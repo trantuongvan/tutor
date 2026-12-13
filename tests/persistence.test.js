@@ -12,6 +12,8 @@ test("SQLite giữ yêu cầu và phiên khi khởi động lại tiến trình 
     child = spawn(process.execPath, ["server/main.js"], {
       env: {
         ...process.env,
+        TURSO_DATABASE_URL: "",
+        VERCEL: "",
         PORT: "0",
         HOST: "127.0.0.1",
         DATABASE_PATH: path.join(dir, "test.sqlite"),

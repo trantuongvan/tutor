@@ -1,10 +1,23 @@
 import express from "express";
 import { auth, session, need, fail, string, phone } from "./auth.js";
-import { all, one, run, transaction, localDay, times } from "./db.js";
+import {
+  all,
+  one,
+  run,
+  transaction,
+  localDay,
+  times,
+  catalogOnly,
+} from "./db.js";
 
 export const api = express.Router();
 api.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
+  if (catalogOnly && !["GET", "HEAD", "OPTIONS"].includes(req.method))
+    fail(
+      503,
+      "Ứng dụng đang ở chế độ xem thử. Vui lòng quay lại khi cơ sở dữ liệu được kết nối.",
+    );
   const origin = req.get("Origin");
   if (
     !["HEAD", "GET", "OPTIONS"].includes(req.method) &&
@@ -29,16 +42,16 @@ function integer(v, min, max) {
     fail(400, "Giá trị không hợp lệ.");
   return n;
 }
-function tutor(id) {
-  const t = one(
+async function tutor(id) {
+  const t = await one(
     "SELECT p.*,u.name FROM profiles p JOIN users u ON u.id=p.user_id WHERE u.active=1 AND p.user_id=?",
     id,
   );
   if (!t) fail(404, "Không tìm thấy gia sư.");
   return t;
 }
-function catalog(uid) {
-  return all(
+async function catalog(uid) {
+  return await all(
     `SELECT p.*,u.name,m.lat,m.lon, EXISTS(SELECT 1 FROM favorites f WHERE f.student=? AND f.tutor=u.id) favorite,
  (SELECT count(*) FROM reviews r JOIN bookings b ON b.id=r.booking WHERE b.tutor=u.id)+base_count AS ratings,
  round((base_score*base_count+COALESCE((SELECT sum(r.stars) FROM reviews r JOIN bookings b ON b.id=r.booking WHERE b.tutor=u.id),0))/NULLIF(base_count+(SELECT count(*) FROM reviews r JOIN bookings b ON b.id=r.booking WHERE b.tutor=u.id),0),1) AS score
@@ -46,7 +59,7 @@ function catalog(uid) {
     uid || 0,
   );
 }
-api.get("/tutors", (req, res) => res.json(catalog(req.user?.id)));
+api.get("/tutors", async (req, res) => res.json(await catalog(req.user?.id)));
 api
   .route("/map-points/:kind")
   .all((req, _res, next) => {
@@ -56,15 +69,15 @@ api
     need(req, kind === "teaching" ? "tutor" : undefined);
     next();
   })
-  .get((req, res) => {
-    const point = one(
+  .get(async (req, res) => {
+    const point = await one(
       "SELECT lat,lon,label FROM map_points WHERE uid=? AND kind=?",
       req.user.id,
       req.params.kind,
     );
     res.json({ point: point ?? null });
   })
-  .put((req, res) => {
+  .put(async (req, res) => {
     const { lat, lon } = req.body;
     const teaching = req.params.kind === "teaching";
     const label = string(req.body.label, teaching ? 100 : 200);
@@ -75,11 +88,16 @@ api
       Math.abs(lon) > 180
     )
       fail(400, "Vị trí ngoài phạm vi bản đồ.");
-    transaction(() => {
+    await transaction(async () => {
       if (teaching)
-        run("UPDATE profiles SET area=? WHERE user_id=?", label, req.user.id);
-      else run("UPDATE users SET address=? WHERE id=?", label, req.user.id);
-      run(
+        await run(
+          "UPDATE profiles SET area=? WHERE user_id=?",
+          label,
+          req.user.id,
+        );
+      else
+        await run("UPDATE users SET address=? WHERE id=?", label, req.user.id);
+      await run(
         "INSERT INTO map_points(uid,kind,lat,lon,label) VALUES(?,?,?,?,?) ON CONFLICT(uid,kind) DO UPDATE SET lat=excluded.lat,lon=excluded.lon,label=excluded.label",
         req.user.id,
         req.params.kind,
@@ -90,32 +108,32 @@ api
     });
     res.json({ point: { lat, lon, label } });
   });
-api.get("/tutors/:id", (req, res) => {
+api.get("/tutors/:id", async (req, res) => {
   const id = integer(req.params.id, 1, 1e9);
-  tutor(id);
+  await tutor(id);
   res.json({
-    ...catalog(req.user?.id).find((t) => t.user_id === id),
-    slots: all(
+    ...(await catalog(req.user?.id)).find((t) => t.user_id === id),
+    slots: await all(
       "SELECT day,time FROM slots WHERE tutor=? ORDER BY day,time",
       id,
     ),
-    reviews: all(
+    reviews: await all(
       "SELECT r.stars,r.body,u.name FROM reviews r JOIN bookings b ON r.booking=b.id JOIN users u ON u.id=b.student WHERE b.tutor=? ORDER BY b.id DESC",
       id,
     ),
   });
 });
-api.put("/favorites/:id", (req, res) => {
+api.put("/favorites/:id", async (req, res) => {
   const u = need(req, "student"),
-    id = tutor(req.params.id).user_id;
+    id = (await tutor(req.params.id)).user_id;
   if (typeof req.body.saved !== "boolean")
     fail(400, "Trạng thái lưu không hợp lệ.");
   if (req.body.saved)
-    run("INSERT OR IGNORE INTO favorites VALUES(?,?)", u.id, id);
-  else run("DELETE FROM favorites WHERE student=? AND tutor=?", u.id, id);
+    await run("INSERT OR IGNORE INTO favorites VALUES(?,?)", u.id, id);
+  else await run("DELETE FROM favorites WHERE student=? AND tutor=?", u.id, id);
   res.json({ ok: true });
 });
-api.put("/profile", (req, res) => {
+api.put("/profile", async (req, res) => {
   const u = need(req, "tutor"),
     b = req.body;
   const grades = [
@@ -127,7 +145,7 @@ api.put("/profile", (req, res) => {
   ]
     .sort((a, b) => a - b)
     .join(",");
-  run(
+  await run(
     "UPDATE profiles SET subject=?,grades=?,area=?,bio=?,degree=?,achievement=? WHERE user_id=?",
     string(b.subject, 50),
     grades,
@@ -139,16 +157,16 @@ api.put("/profile", (req, res) => {
   );
   res.json({ ok: true });
 });
-api.put("/slots", (req, res) => {
+api.put("/slots", async (req, res) => {
   const u = need(req, "tutor"),
     items = req.body.slots;
   if (!Array.isArray(items) || items.length > 42)
     fail(400, "Danh sách giờ chưa hợp lệ.");
-  transaction(() => {
-    run("DELETE FROM slots WHERE tutor=?", u.id);
+  await transaction(async () => {
+    await run("DELETE FROM slots WHERE tutor=?", u.id);
     for (const s of items) {
       if (!s || !times.includes(s.time)) fail(400, "Khung giờ chưa hợp lệ.");
-      run(
+      await run(
         "INSERT OR IGNORE INTO slots VALUES(?,?,?)",
         u.id,
         integer(s.day, 0, 6),
@@ -170,32 +188,34 @@ function dateValue(v) {
     fail(400, "Chọn ngày trong 120 ngày tới.");
   return day;
 }
-function available(tid, day, student) {
+async function available(tid, day, student) {
   const weekday = new Date(day + "T00:00:00Z").getUTCDay();
-  return all(
-    `SELECT time FROM slots WHERE tutor=? AND day=? AND time NOT IN(SELECT time FROM bookings WHERE (tutor=? OR student=?) AND day=? AND status IN ('pending','confirmed')) ORDER BY time`,
-    tid,
-    weekday,
-    tid,
-    student,
-    day,
+  return (
+    await all(
+      `SELECT time FROM slots WHERE tutor=? AND day=? AND time NOT IN(SELECT time FROM bookings WHERE (tutor=? OR student=?) AND day=? AND status IN ('pending','confirmed')) ORDER BY time`,
+      tid,
+      weekday,
+      tid,
+      student,
+      day,
+    )
   )
     .map((s) => s.time)
     .filter((t) => Date.parse(day + "T" + t + ":00+07:00") > Date.now());
 }
-api.get("/tutors/:id/available", (req, res) =>
+api.get("/tutors/:id/available", async (req, res) =>
   res.json(
-    available(
-      tutor(req.params.id).user_id,
+    await available(
+      (await tutor(req.params.id)).user_id,
       dateValue(req.query.day),
       req.user?.id || 0,
     ),
   ),
 );
 const detail = `SELECT b.*,u.name AS tutor_name,s.name AS student_name,r.stars,r.body AS review FROM bookings b JOIN users u ON u.id=b.tutor JOIN users s ON s.id=b.student LEFT JOIN reviews r ON r.booking=b.id`;
-function booking(req) {
+async function booking(req) {
   const u = need(req);
-  const b = one(
+  const b = await one(
     detail + " WHERE b.id=? AND (b.student=? OR b.tutor=?)",
     req.params.id,
     u.id,
@@ -204,10 +224,10 @@ function booking(req) {
   if (!b) fail(404, "Không tìm thấy lịch trong tài khoản của bạn.");
   return b;
 }
-api.get("/bookings", (req, res) => {
+api.get("/bookings", async (req, res) => {
   const u = need(req);
   res.json(
-    all(
+    await all(
       detail +
         " WHERE b.student=? OR b.tutor=? ORDER BY b.day DESC,b.time DESC,b.id DESC",
       u.id,
@@ -215,19 +235,13 @@ api.get("/bookings", (req, res) => {
     ),
   );
 });
-api.get("/bookings/:id", (req, res) => res.json(booking(req)));
-api.post("/bookings", (req, res) => {
+api.get("/bookings/:id", async (req, res) => res.json(await booking(req)));
+api.post("/bookings", async (req, res) => {
   const u = need(req, "student"),
     b = req.body,
     key = string(b.key, 80),
     id = integer(b.tutor, 1, 1e9),
-    p = tutor(id);
-  const old = one(
-    "SELECT id FROM bookings WHERE student=? AND request_key=?",
-    u.id,
-    key,
-  );
-  if (old) return res.json(old);
+    p = await tutor(id);
   const day = dateValue(b.day),
     grade = integer(b.grade, 1, 12);
   if (
@@ -238,10 +252,16 @@ api.post("/bookings", (req, res) => {
   const address = b.mode === "home" ? string(b.address, 200) : "",
     contact = phone(b.contact),
     note = string(b.note, 600, 0);
-  const result = transaction(() => {
-    if (!available(id, day, u.id).includes(b.time))
+  const result = await transaction(async () => {
+    const old = await one(
+      "SELECT id FROM bookings WHERE student=? AND request_key=?",
+      u.id,
+      key,
+    );
+    if (old) return { id: old.id, created: false };
+    if (!(await available(id, day, u.id)).includes(b.time))
       fail(409, "Khung giờ này không còn trống. Vui lòng chọn lại.");
-    return run(
+    const inserted = await run(
       "INSERT INTO bookings(student,tutor,day,time,subject,grade,mode,address,contact,note,request_key) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
       u.id,
       id,
@@ -254,12 +274,13 @@ api.post("/bookings", (req, res) => {
       contact,
       note,
       key,
-    ).lastInsertRowid;
+    );
+    return { id: Number(inserted.lastInsertRowid), created: true };
   });
-  res.status(201).json({ id: Number(result) });
+  res.status(result.created ? 201 : 200).json({ id: result.id });
 });
-api.patch("/bookings/:id", (req, res) => {
-  const b = booking(req),
+api.patch("/bookings/:id", async (req, res) => {
+  const b = await booking(req),
     status = req.body.status;
   const allowed =
     req.user.role === "tutor"
@@ -279,22 +300,22 @@ api.patch("/bookings/:id", (req, res) => {
   const reason = ["declined", "cancelled"].includes(status)
     ? string(req.body.reason, 300)
     : "";
-  run(
+  await run(
     "UPDATE bookings SET status=?,reason=? WHERE id=? AND status=?",
     status,
     reason,
     b.id,
     b.status,
   );
-  res.json(booking(req));
+  res.json(await booking(req));
 });
-api.put("/bookings/:id/review", (req, res) => {
+api.put("/bookings/:id/review", async (req, res) => {
   need(req, "student");
-  const b = booking(req);
+  const b = await booking(req);
   if (b.status !== "completed")
     fail(409, "Chỉ đánh giá được buổi học đã hoàn thành.");
   if (b.stars) fail(409, "Bạn đã đánh giá buổi học này.");
-  run(
+  await run(
     "INSERT INTO reviews VALUES(?,?,?)",
     b.id,
     integer(req.body.stars, 1, 5),
@@ -302,30 +323,30 @@ api.put("/bookings/:id/review", (req, res) => {
   );
   res.json({ ok: true });
 });
-function partner(req) {
+async function partner(req) {
   const u = need(req),
-    p = one(
+    p = await one(
       "SELECT id,name,role FROM users WHERE active=1 AND id=?",
       req.params.id,
     );
   if (!p || p.role === u.role) fail(404, "Không tìm thấy cuộc trò chuyện.");
   if (
     u.role === "tutor" &&
-    !one(
+    !(await one(
       "SELECT id FROM bookings WHERE tutor=? AND student=? UNION SELECT id FROM messages WHERE receiver=? AND sender=?",
       u.id,
       p.id,
       u.id,
       p.id,
-    )
+    ))
   )
     fail(403, "Chưa có kết nối với học viên.");
   return p;
 }
-api.get("/threads", (req, res) => {
+api.get("/threads", async (req, res) => {
   const u = need(req);
   res.json(
-    all(
+    await all(
       `WITH recent AS (SELECT *,CASE WHEN sender=? THEN receiver ELSE sender END peer FROM messages WHERE sender=? OR receiver=?) SELECT u.id,u.name,r.body,r.created FROM recent r JOIN users u ON u.id=r.peer WHERE u.active=1 AND r.id=(SELECT max(x.id) FROM recent x WHERE x.peer=r.peer) ORDER BY r.id DESC`,
       u.id,
       u.id,
@@ -333,11 +354,11 @@ api.get("/threads", (req, res) => {
     ),
   );
 });
-api.get("/threads/:id", (req, res) => {
-  const p = partner(req);
+api.get("/threads/:id", async (req, res) => {
+  const p = await partner(req);
   res.json({
     partner: p.name,
-    messages: all(
+    messages: await all(
       "SELECT * FROM messages WHERE (sender=? AND receiver=?) OR (sender=? AND receiver=?) ORDER BY id",
       req.user.id,
       p.id,
@@ -346,9 +367,9 @@ api.get("/threads/:id", (req, res) => {
     ),
   });
 });
-api.post("/threads/:id", (req, res) => {
-  const p = partner(req);
-  run(
+api.post("/threads/:id", async (req, res) => {
+  const p = await partner(req);
+  await run(
     "INSERT INTO messages(sender,receiver,body) VALUES(?,?,?)",
     req.user.id,
     p.id,
@@ -356,14 +377,15 @@ api.post("/threads/:id", (req, res) => {
   );
   res.status(201).json({ ok: true });
 });
-api.get("/verification", (req, res) => {
+api.get("/verification", async (req, res) => {
   const u = need(req, "tutor");
   res.json({
     state:
-      one("SELECT state FROM verification WHERE uid=?", u.id)?.state || "new",
+      (await one("SELECT state FROM verification WHERE uid=?", u.id))?.state ||
+      "new",
   });
 });
-api.post("/verification", (req, res) => {
+api.post("/verification", async (req, res) => {
   const u = need(req, "tutor"),
     b = req.body;
   const photos = [b.front, b.back].map((value) => {
@@ -383,7 +405,7 @@ api.post("/verification", (req, res) => {
       fail(400, "Ảnh không hợp lệ hoặc vượt quá 1 MB.");
     return buf;
   });
-  run(
+  await run(
     "INSERT INTO verification(uid,front,back,legal_name) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET front=excluded.front,back=excluded.back,legal_name=excluded.legal_name,state='pending'",
     u.id,
     ...photos,
