@@ -1,0 +1,236 @@
+type	id	name	x	y	width	height
+text	820:2544	unexpected end of string	29808.361328125	16355.28125	143	15
+frame	905:6167	Hồ sơ gia sư	20131	35361	390	2176.35009765625
+frame	905:6409	Hồ sơ gia sư	20561	35361	390	2167.35009765625
+frame	905:6657	Hồ sơ gia sư	19718	35361	390	2250.89990234375
+frame	905:6886	Đoạn chat 1-1 với Gia sư (Mobile)	31559	35361	390	939
+frame	1080:12047	Đoạn chat 1-1 với Gia sư (Mobile)	28380	41682	390	939
+frame	905:6982	Tin nhắn  	31121	35361	402	942
+frame	905:7036	Gia sư yêu thích(Vũ)	31997	35358	390	942
+frame	905:7485	Tìm gia sư - Toán &amp; Lớp 2	20871	37584	402	786
+frame	990:10473	Tìm gia sư - Đã thấy	21311	37584	402	806
+frame	905:7541	Đổi địa chỉ	17176	40524	402	806
+frame	905:7589	Tài khoản Phụ huynh/ Học viên (Vũ)	32621	35358	390	945
+frame	905:7663	Tài khoản Phụ huynh/ Học viên (Vũ)	33051	35358	390	945
+frame	905:7676	Danh sách gia sư - Toán - Trang 1	20934	38567	402	1221
+frame	1123:12607	Danh sách gia sư - Toán - Tìm theo tên Anh	22261	38567	402	806
+frame	1095:10331	Danh sách gia sư - Toán - Trang 2	21377	38567	402	1217
+frame	1095:10791	Danh sách gia sư - Toán - Trang 3	21819	38567	402	1202
+frame	905:7926	Lịch đã hoàn thành	29914	35358	390	942
+frame	905:8017	Lịch chờ xác nhận	29473	35358	390	942
+frame	905:8064	Tất cả lịch	25940	35375	390	942
+frame	983:18005	Tất cả lịch	27249	36400	390	942
+frame	982:11035	Tất cả lịch	27249	35358	390	976
+frame	905:8358	Đánh giá gia sư	30371	35358	390	942
+frame	905:8434	Navigation/BottomNav	18629	32080	442	440
+symbol	905:8635	Button lưu	19131	32139	370	48
+frame	905:8692	Màu	17836	31346	680	499
+symbol	905:9024	Header	18648	32558	390	56
+symbol	905:9040	HistorySearch	19143	32283	333	54.140625
+symbol	905:9802	Header2	18629	32704	390	56
+frame	905:9816	Button - Danh sách yêu thích	18493	32686	76	132
+frame	905:9823	Đặt lịch gia sư	22767	35378	390	1654.473388671875
+frame	905:10073	Đặt lịch gia sư	23194	35378	390	1602.473388671875
+frame	982:9847	Đặt lịch thành công	24624	35375	390	970
+frame	982:9849	Đặt lịch thành công	25054	35378	390	970
+frame	905:10537	Hồ sơ - TutorConnect (Emerald Flow)	33481	35358	390	944
+frame	905:10588	Xoá tài khoản - TutorConnect (Emerald Flow)	33903	35358	390	945
+frame	905:10635	Cài đặt - TutorConnect (Emerald Flow)	34325	35358	390	944
+frame	905:10660	Đổi mật khẩu - TutorConnect (Emerald Flow)	34747	35358	390	943
+frame	905:10701	Trang chủ - Gia sư (Đã đồng nhất)	21978	41682	390	981
+frame	905:10820	Modal Xác nhận đặt lịch - Gia sư (Đã đồng nhất)	23736	41688	390	980
+frame	905:10903	Yêu cầu đặt lịch - Gia sư (Đã đồng nhất)	22850	41682	390	984
+frame	905:10994	Modal Từ chối yêu cầu - Gia sư (Đã đồng nhất)	24197	41688	390	973
+frame	905:11098	Chi tiết yêu cầu - Gia sư (Đã đồng nhất)	22414	41682	390	981
+frame	905:11217	Navigation	22965	32069	430	356
+symbol	905:11350	Header	22976	32482	390	56
+symbol	905:11364	Header2	22981	32566	390	56
+frame	905:11376	Cập nhật hồ sơ gia sư	25138	41682	390	979
+frame	905:11482	Thông tin cơ bản	25599	41682	390	695
+symbol	905:11516	Thao tác lưu cố định	22970	32766	390	72
+frame	905:11518	Xác minh danh tính - Bước 5	25138	43815	390	886
+frame	905:11618	Xác minh danh tính - Bước 6	25580	43815	390	886
+frame	905:11718	Xác minh danh tính - Bước 7	26022	43815	390	886
+frame	905:11800	Xác minh danh tính - Bước 8	26464	43815	390	886
+frame	905:11853	Chuyên môn và học phí	26041	41682	390	874
+frame	905:11919	Giới thiệu bản thân	26483	41682	390	695
+frame	905:11930	Thành  tích nổi bật	26925	41682	390	695
+frame	905:11941	Bằng cấp và chứng chỉ	27367	41682	390	695
+frame	905:11953	Chọn cấp lớp · Bottom sheet	26041	42731	390	951
+frame	905:12128	Trình độ · Bottom sheet	26535	42731	390	874
+frame	905:12227	Tài khoản Gia sư	24687	41682	390	1006
+frame	905:12337	Chọn môn học · Bottom sheet	26989	42731	390	874
+symbol	905:12513	Header2	22981	32673	390	56
+frame	905:12695	Card Gia Sư	18176	32128	390	398
+frame	931:8790	TÌm gia sư - None	17779	38567	402	806
+frame	1095:9507	TÌm gia sư - None	17779	39553	402	806
+frame	946:12443	TÌm gia sư - Lớp 1	18685	39476	402	806
+frame	931:8988	TÌm gia sư - Toánh	18685	38567	402	806
+frame	946:12367	TÌm gia sư - Toán - Lớp 1(test)	20011	38567	402	806
+frame	931:9163	SelectSubjectBox - Toán	19127	38572	402	806
+symbol	931:10505	Chọn Môn Box - None	15756	32051	402	424
+symbol	931:11221	Chọn Lớp Box - None	15763	31499	402	434
+frame	931:10358	SelectSubjectBox - None	18243	38567	402	806
+frame	924:6216	Section - TeachingSchedule	7892	32015	6656	520.2999877929688
+frame	924:12208	Container	17728	32147	398	600.3333129882812
+frame	924:12372	Section - Step3LearningMode	17313	32127	398	579.3992309570312
+frame	924:12725	Container	17304	32727	398	361
+frame	924:12973	Container	16880	32127	398	923
+symbol	928:32212	Chọn ngày, giờ	16410	32127	358	188
+frame	928:28241	Container	7892	31119	6193	760
+frame	928:31773	Container	16410	32386	364	522
+frame	957:7362	Quét gia sư	20469	38567	402	806
+frame	937:6547	Đổi mật khẩu · Gia sư	24687	42740	390	942
+frame	937:6559	Hỗ trợ · Gia sư	25129	42740	390	942
+frame	937:6566	Điều khoản sử dụng · Gia sư	25571	42740	390	942
+frame	928:32308	Lịch rảnh	34962	41661	390	1200
+frame	967:11971	Lịch rảnh	28962	41661	390	1014
+frame	967:13938	Lịch rảnh	29392	41661	390	1014
+frame	967:14469	Lịch rảnh	30252	41661	390	1014
+frame	967:15292	Lịch rảnh	30682	41661	390	851
+frame	967:15812	Lịch rảnh	31542	41661	390	851
+frame	967:16041	Lịch rảnh	31972	41661	390	851
+frame	967:15567	Lịch rảnh	31112	41661	390	851
+frame	967:14277	Lịch rảnh	29822	41661	390	1014
+frame	967:12603	Lịch rảnh	32392	41661	390	1014
+frame	967:12851	Lịch rảnh	34532	41661	390	1014
+symbol	940:7401	Danh sách cuộn	19601	32101	390	724
+frame	940:7084	Class	19131	32433	410	156
+frame	946:12342	SelectClassBox - Toán -Node	19569	38572	402	806
+frame	953:6918	SelectClassBox -Node	18252	39476	402	806
+frame	953:6988	SelectClassBox - Lớp 1	19127	39476	402	806
+frame	953:7281	SelectSubjectBox - None - Lớp 1	19569	39476	402	806
+symbol	961:7852	Section - BottomSheetDrawer	15756	32654	402	392
+frame	961:8150	BoxHocPhi - Mặc định	15756	33270	402	199
+frame	965:7199	Container	23419	32115	82	132
+frame	965:7522	Container	23541	32115	82	132
+frame	961:8256	Box Thời lượng - Mặc định	15756	33587	402	200
+frame	965:7716	Section - 2. Phần chọn nhanh &amp; Lịch tháng	22451	32046	398	1724
+frame	967:17252	Container	22961	32846	390	228
+frame	967:17341	Lịch rảnh	32812	41661	390	851
+frame	967:17402	Lịch rảnh	33672	41661	390	851
+frame	967:17463	Lịch rảnh	34102	41661	390	851
+frame	967:17524	Lịch rảnh	33242	41661	390	851
+frame	982:10613	Lịch bên hv	20093	32071	398	657
+frame	1068:15122	Frame 78	27679	35358	390	976
+frame	983:16761	Frame 25	26370	35376.99609375	390	940.0042114257812
+frame	1068:15121	Frame 77	26800	35375	390	942
+frame	983:17054	Tất cả lịch	25940	36400	390	942
+frame	983:17272	Tất cả lịch	26362	36400	390	942
+frame	983:17438	Container	20499	32065	430	518
+frame	983:17576	Container	21126	32046	1232	802
+frame	983:17797	Tất cả lịch	26800	36400	390	942
+symbol	1003:10989	TutorList	15756	34188	358	992
+frame	1003:11520	Bộ lọc	20960	41264	402	805
+frame	1003:11459	Section - FilterBottomSheetModal	20444	41799	402	459
+frame	1123:13960	Section - FilterBottomSheetModal - Đặt lại	20444	42336	402	459
+frame	1003:11665	Options List	15117	32065	442	1520
+frame	1032:10981	CCCD mặt trước · Ảnh chưa đạt	25138	44773	390	886
+frame	1032:11083	CCCD mặt sau · Ảnh chưa đạt	25580	44773	390	886
+frame	1048:11160	Địa chỉ	15775	33966	364	104
+frame	1068:10942	Đánh giá	20991	35361	390	1131.4000244140625
+frame	1068:12763	Đánh giá	21851	35361	390	1154.300048828125
+frame	1068:13474	Đánh giá	22281	35361	390	780.5999755859375
+frame	1068:12590	Đánh giá	21421	35361	390	1131.4000244140625
+frame	1070:10701	A01-04 - Đang đăng nhập	40412	38118	390	802
+frame	1070:10735	A02-00 - Chọn vai trò	38072	39900	390	802
+frame	1070:10769	A01-00 - Đăng nhập mặc định	38072	39009	390	802
+frame	1070:10806	A01-06 - Đăng nhập - Đã nhập số điện thoại	39008	39009	390	802
+frame	1070:10843	A01-07 - Đăng nhập - Đã nhập đầy đủ	39476	38118	390	802
+frame	1070:14482	A01-07 - Đăng nhập - Đã nhập đầy đủ	39476	39009	390	802
+frame	1070:14556	A01-07 - Đăng nhập - Đã nhập đầy đủ	39944	39009	390	802
+frame	1070:10884	A01-08 - Đăng nhập - Hiện mật khẩu	39944	38118	390	802
+frame	1070:10931	A01-06.1 - Đăng nhập - Đang nhập mật khẩu	38540	39009	390	802
+frame	1070:10968	A01-01 · Chưa nhập thông tin	38072	38118	390	802
+frame	1070:11003	A01-01 · Chưa nhập thông tin	38540	38118	390	802
+frame	1070:11038	A01-08 - Đăng nhập - Hiện mật khẩu	38540	39900	390	802
+frame	1070:11081	H00-00 · Trợ giúp	38072	35011	390	802
+frame	1070:11129	H01-01 · Khôi phục mật khẩu	38522	35011	390	802
+frame	1070:11163	H01-02 · Nhập mã xác minh	38972	35011	390	802
+frame	1070:11201	H01-03 · Tạo mật khẩu mới	39422	35011	390	802
+frame	1070:11243	H01-04 · Đặt lại thành công	39872	35011	390	802
+frame	1070:11268	H02-01 · Không nhận OTP	38072	35936	390	802
+frame	1070:11312	H03-01 · Không thể đăng nhập	38522	35936	390	802
+frame	1070:11356	H03-02 · Tài khoản tạm khóa	38972	35936	390	802
+frame	1070:11399	H04-01 · Liên hệ hỗ trợ	39422	35936	390	802
+frame	1070:11437	H04-02 · Đã ghi nhận yêu cầu	39872	35936	390	802
+frame	1070:11467	H01-01 · Nhập thông tin liên hệ	38072	36861	390	802
+frame	1070:11501	H01-02 · Chưa nhập mã	38522	36861	390	802
+frame	1070:11539	H01-03 · Nhập mật khẩu mới	38972	36861	390	802
+frame	1070:11581	H01-03 · Xác nhận mật khẩu	39422	36861	390	802
+frame	1070:11623	A01-01 · Thiếu số điện thoại hoặc email	40880	38118	390	802
+frame	1070:11660	A01-02 · Sai thông tin đăng nhập · Demo	41348	38118	390	802
+frame	1070:11696	A01-02 · Sai thông tin đăng nhập · Demo	41348	38994	390	802
+frame	1070:11738	A01-03 · Lỗi kết nối mạng · Demo	41816	38118	390	802
+frame	1070:11774	A01-09 · Đăng nhập thành công · Demo endpoint · Chưa có màn hình nhà theo vai trò	42284	38118	390	802
+frame	1070:11792	A01-00 · Không ghi nhớ đăng nhập	39008	38118	390	802
+frame	1070:11829	A02 · Phụ huynh / Nhập thông tin	42752	38118	390	802
+frame	1070:11887	A02 · Phụ huynh / Dữ liệu mẫu	43202	38118	390	802
+frame	1070:11945	A02 · Phụ huynh / Đã đồng ý	43652	38118	390	802
+frame	1070:12004	A02 · Phụ huynh / Kiểm tra thông tin	44102	38118	390	802
+frame	1070:12039	A02 · Phụ huynh / OTP	44552	38118	390	802
+frame	1070:12087	A02 · Phụ huynh / Có thể gửi lại	45002	38118	390	802
+frame	1070:12132	A02 · Phụ huynh / OTP hết hạn	45452	38118	390	802
+frame	1070:12177	A02 · Phụ huynh / OTP mẫu hợp lệ	45902	38118	390	802
+frame	1070:12224	A02 · Phụ huynh / OTP mẫu sai	46352	38118	390	802
+frame	1070:12271	A02 · Phụ huynh / OTP sai đã xóa	46802	38118	390	802
+frame	1070:12317	A02 · Phụ huynh / Quá nhiều lần thử	47252	38118	390	802
+frame	1070:12363	A02 · Phụ huynh / Đang xác thực	47702	38118	390	802
+frame	1070:12410	A02 · Phụ huynh / Thử lại xác thực	48152	38118	390	802
+frame	1070:12458	A02 · Phụ huynh / Đổi số điện thoại	48602	38118	390	802
+frame	1070:12514	A02 · Phụ huynh / Đăng ký thành công	49052	38118	390	802
+frame	1070:12540	A02 · Gia sư / Nhập thông tin	42752	39168	390	802
+frame	1070:12598	A02 · Gia sư / Dữ liệu mẫu	43202	39168	390	802
+frame	1070:12656	A02 · Gia sư / Đã đồng ý	43652	39168	390	802
+frame	1070:12715	A02 · Gia sư / Kiểm tra thông tin	44102	39168	390	802
+frame	1070:12750	A02 · Gia sư / OTP	44552	39168	390	802
+frame	1070:12798	A02 · Gia sư / Có thể gửi lại	45002	39168	390	802
+frame	1070:12843	A02 · Gia sư / OTP hết hạn	45452	39168	390	802
+frame	1070:12888	A02 · Gia sư / OTP mẫu hợp lệ	45902	39168	390	802
+frame	1070:12935	A02 · Gia sư / OTP mẫu sai	46352	39168	390	802
+frame	1070:12982	A02 · Gia sư / OTP sai đã xóa	46802	39168	390	802
+frame	1070:13028	A02 · Gia sư / Quá nhiều lần thử	47252	39168	390	802
+frame	1070:13074	A02 · Gia sư / Đang xác thực	47702	39168	390	802
+frame	1070:13121	A02 · Gia sư / Thử lại xác thực	48152	39168	390	802
+frame	1070:13169	A02 · Gia sư / Đổi số điện thoại	48602	39168	390	802
+frame	1070:13225	A02 · Gia sư / Đăng ký thành công	49052	39168	390	802
+frame	1070:13252	A02 · Phụ huynh / Đổi số điện thoại · Demo số không hợp lệ	40548	35011	390	802
+frame	1070:13308	A02 · Phụ huynh / OTP · Demo số đã đổi	41148	35011	390	802
+frame	1070:13356	A02 · Phụ huynh / OTP gửi lại · Demo số đã đổi	41648	35011	390	802
+frame	1070:13401	A02 · Phụ huynh / OTP hết hạn · Demo số đã đổi	42148	35011	390	802
+frame	1070:13446	A02 · Gia sư / Đổi số điện thoại · Demo số không hợp lệ	40548	36111	390	802
+frame	1070:13502	A02 · Gia sư / OTP · Demo số đã đổi	41148	36111	390	802
+frame	1070:13550	A02 · Gia sư / OTP gửi lại · Demo số đã đổi	41648	36111	390	802
+frame	1070:13595	A02 · Gia sư / OTP hết hạn · Demo số đã đổi	42148	36111	390	802
+frame	1070:14706	A01-04 - Đang đăng nhập	40412	39009	390	802
+frame	1068:14986	Modal  xác nhận	23621	35378	390	850
+frame	1068:14988	Modal  xác nhận	24051	35378	390	850
+frame	1080:11925	Tin nhắn  	27945	41681	390	942
+frame	1085:12203	Trang chủ	17347	38567	390	920.5
+frame	1095:9604	Sort	20960	40282	402	805
+instance	1095:9725	Card Gia Sư	20785	39897	350	169
+instance	1095:9760	Card Gia Sư	20785	39897	350	169
+frame	1110:10138	Chọn tỉnh hoặc thành phố	27477	42803	390	695
+frame	1110:10225	 Phường, xã Hà Nội	27907	42803	390	695
+frame	1110:10501	Nhập địa chỉ chi tiết	28767	42803	390	695
+frame	1110:10537	Nhập địa chỉ chi tiết	29197	42803	390	695
+frame	1110:10572	Phường, xã và đặc khu TP. Hồ Chí Minh	28337	42803	390	695
+frame	1113:8880	Tất cả lịch	21978	42728	390	942
+frame	1113:8978	Tất cả lịch	23287	43753	390	942
+frame	1113:9076	Tất cả lịch	23287	42711	390	976
+frame	1113:9274	Frame 79	23717	42711	390	976
+frame	1113:9517	Frame 80	22408	42729.99609375	390	940.0042114257812
+frame	1113:9625	Frame 81	22838	42728	390	942
+frame	1113:9732	Tất cả lịch	21978	43753	390	942
+frame	1113:9774	Tất cả lịch	22400	43753	390	942
+frame	1113:9816	Tất cả lịch	22838	43753	390	942
+frame	1119:11974	Xác nhận vị trí dạy	29627	42803	390	695
+frame	1113:10940	Lịch bên gs	20093	32759	398	657
+frame	1122:12229	Lịch đã hoàn thành	22408	44778	390	942
+frame	1122:12320	Lịch chờ xác nhận	21967	44778	390	942
+frame	1122:12861	Container	23720	32082	390	1251
+frame	1123:13698	Lọc khoảng cách	20477	41426	369	197
+frame	1123:13771	Lọc trình độ	19897	42179	402	452
+section	1140:7042	Mobile – Hoàn thiện	50042	31000	3800	15000
+section	1140:7043	Laptop – Hoàn thiện	54542	31000	11800	15000
+frame	1123:13901	Lọc số sao	19897	42682	402	197
