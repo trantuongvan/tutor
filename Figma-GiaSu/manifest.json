@@ -1,0 +1,15 @@
+{
+  "name": "Đồng bộ gia sư · Hoàng Thị Mai",
+  "id": "1592036748291057432",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

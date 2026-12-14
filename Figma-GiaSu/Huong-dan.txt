@@ -1,0 +1,12 @@
+Đồng bộ gia sư · ProjectAppThueGiaSu
+https://www.figma.com/design/DGIzatVq0KAXSdBSmKo5cy/ProjectAppThueGiaSu?node-id=0-1
+
+1. Nếu dùng ZIP, giải nén trước. Mở file trên trong Figma Desktop, trang 0:1.
+2. Chọn Plugins → Development → Import plugin from manifest… và chọn manifest.json cùng thư mục code.js.
+3. Chọn Plugins → Development → Đồng bộ gia sư · Hoàng Thị Mai để chạy. Plugin ghi ngay sau khi kiểm tra các lớp. Nếu cần hoàn tác, nhấn Ctrl+Z ngay sau khi chạy.
+
+Luồng demo đề xuất
+Trang chủ → card đầu tiên Hoàng Thị Mai → hồ sơ → đặt lịch Tiếng Anh lớp 12 → gói 4 buổi → xác nhận → lịch chờ xác nhận. Tin nhắn và yêu thích dùng cùng chân dung.
+Cô Mai có 3 năm kinh nghiệm, 4.9 sao, 148 đánh giá. Đơn giá 250.000đ/buổi. Tổng 4 buổi là 1.000.000đ, 8 buổi là 2.000.000đ. Gói 4 buổi học trực tiếp tại nhà thứ Tư từ 18:00 đến 19:30, ngày 16/12/2026 đến 06/01/2027.
+Card yêu thích thứ hai trùng cô Mai được gán cho Nguyễn Ánh Ngọc theo card gợi ý thứ hai. Giữ danh sách Toán độc lập. Không thay avatar học viên cùng tên gia sư. Không chỉnh điều hướng, không tạo hoặc xóa lớp.
+Ảnh nhân vật giả lập đã nhúng trong code.js. Plugin không kết nối mạng. plan.json ghi các ID và nội dung dự kiến. Đã kiểm tra mô phỏng, chưa chạy trên canvas thật.
